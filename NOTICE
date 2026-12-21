@@ -12,6 +12,11 @@ three 0.186.0, https://github.com/mrdoob/three.js
 3d-tiles-renderer 0.5.4, https://github.com/NASA-AMMOS/3DTilesRendererJS
   Licence : Apache License 2.0. Copyright 2020 California Institute of
   Technology. "United States Government Sponsorship Acknowledged."
+laz-perf 0.0.7, https://github.com/hobuinc/laz-perf (lecture des .copc.laz)
+  Licence : Apache License 2.0.
+proj4 2.23.0, https://github.com/proj4js/proj4js (place d'un .copc.laz sur le globe),
+avec ses dépendances mgrs et wkt-parser
+  Licence : MIT.
 
 Code dérivé de three, présent dans ce dépôt
 -------------------------------------------

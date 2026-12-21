@@ -43,6 +43,7 @@ import {
     boiteDuModele,
 } from '../shared/Utils.js';
 import { CAM_MAX_DISTANCE_FACTOR, poserBornesDistance, reviserEnveloppe } from './EnveloppeModele.js';
+import { ecefDepuisRadians } from '../shared/Geodesie.js';
 import { vueStandard, VUE_TROIS_QUARTS } from '../tools/VuesStandard.js';
 
 
@@ -54,14 +55,7 @@ function _ecefFromRegion(root) {
     const lonRad = (region[0] + region[2]) / 2;
     const latRad = (region[1] + region[3]) / 2;
     const alt    = region.length >= 6 ? (region[4] + region[5]) / 2 : 0;
-    const a = 6378137.0, e2 = 0.00669437999014;
-    const sinLat = Math.sin(latRad), cosLat = Math.cos(latRad);
-    const N = a / Math.sqrt(1 - e2 * sinLat * sinLat);
-    return new THREE.Vector3(
-        (N + alt) * cosLat * Math.cos(lonRad),
-        (N + alt) * cosLat * Math.sin(lonRad),
-        (N * (1 - e2) + alt) * sinLat
-    );
+    return new THREE.Vector3(...ecefDepuisRadians(lonRad, latRad, alt));
 }
 
 // Plage de norme acceptée pour tenir un vecteur pour de l'ECEF. Identique à

@@ -2,8 +2,8 @@
 
 **[Try the live demo](https://demo.tegula.io)** · *[Lire ce guide en français](README.fr.md)*
 
-A web viewer for massive 3D models: **3D Tiles** (1.0 and 1.1) and **PBR GLB**
-files, on WebGPU with a WebGL fallback. It continuously decides which tiles to
+A web viewer for massive 3D models: **3D Tiles** (1.0 and 1.1), **PBR GLB** files
+and **COPC** point clouds, on WebGPU with a WebGL fallback. It continuously decides which tiles to
 load and draw, according to the view, the machine and the measured frame rate.
 
 It is the open core of [Tegula](https://tegula.io), a hosting service for 3D
@@ -26,7 +26,7 @@ directly from their publishers; the view fills the rest of the page.
 ## Open your own model
 
 **With the mouse**: choose *Open an address…*, paste the address of a
-`tileset.json` or `.glb` file, and say how the model is positioned.
+`tileset.json`, `.glb` or `.copc.laz` file, and say how the model is positioned.
 
 **With a link**, which you can share:
 
@@ -36,7 +36,7 @@ libre.html?tileset=<address>&georef=none
 
 | parameter | values | meaning |
 |---|---|---|
-| `tileset` | an address | a `tileset.json`, or a `.glb` file on its own |
+| `tileset` | an address | a `tileset.json`, a `.glb` file on its own or a `.copc.laz` point cloud |
 | `georef` | `none`, `local`, `global` | an object; a site in local coordinates; a model placed on the globe |
 | `type` | `mesh`, `pointCloud`, `bim` | optional |
 | `pbr` | `1`, `0` | optional: the model carries physical materials |
@@ -97,7 +97,7 @@ The code is written in French; these are the names you need:
 
 | key | required | content |
 |---|---|---|
-| `source` | yes | address of the `tileset.json` or `.glb` |
+| `source` | yes | address of the `tileset.json`, `.glb` or `.copc.laz` |
 | `georef` | yes | `'none'`, `'local'` or `'global'` |
 | `type` | | `'mesh'`, `'pointCloud'` or `'bim'` |
 | `pbr` | | `true` or `false`; a `.glb` on its own is recognised automatically |
@@ -136,7 +136,8 @@ subdomain: the decoders and the lighting environments are read at `/libs/` and
 The server that delivers the **models** must:
 
 - allow requests from your page's domain (CORS), if it is a different one;
-- preferably support partial requests (`Range`) for `.glb` files;
+- support partial requests (`Range`): preferably for `.glb` files, necessarily
+  for `.copc.laz` files;
 - use HTTPS: browsers only enable WebGPU on a secure page (or on `localhost`).
 
 ## Prepare a model that displays well
@@ -152,6 +153,13 @@ The viewer shows what it is given. For a fast and sharp result:
   sharpens at very close range.
 
 A `.glb` on its own has no levels of detail: it is downloaded and drawn whole.
+
+A **COPC** point cloud (`.copc.laz`) is read directly, piece by piece, from its
+publisher: only the points the view needs are downloaded. With `georef=global`
+it is placed on the globe from the projection written in the file. It is shown in
+its own colours if it has any, otherwise by point class (ground, vegetation,
+building, water…). Tiles of the French LiDAR HD survey (IGN) open this way from
+their address, one at a time.
 
 ## If something goes wrong
 

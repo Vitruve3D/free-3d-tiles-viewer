@@ -58,6 +58,21 @@ export function ecefToLatLonAlt(x, y, z) {
     return { lat: THREE.MathUtils.radToDeg(lat), lon: THREE.MathUtils.radToDeg(lon), alt };
 }
 
+/**
+ * Longitude, latitude (radians) et hauteur ellipsoïdale WGS84 vers ECEF.
+ * @returns {[number, number, number]}
+ */
+export function ecefDepuisRadians(lon, lat, alt) {
+    const a = 6378137.0, e2 = 0.00669437999014;
+    const sinLat = Math.sin(lat), cosLat = Math.cos(lat);
+    const N = a / Math.sqrt(1 - e2 * sinLat * sinLat);
+    return [
+        (N + alt) * cosLat * Math.cos(lon),
+        (N + alt) * cosLat * Math.sin(lon),
+        (N * (1 - e2) + alt) * sinLat,
+    ];
+}
+
 export function enuMatrixFromLatLon(latDeg, lonDeg) {
     const lat = THREE.MathUtils.degToRad(latDeg);
     const lon = THREE.MathUtils.degToRad(lonDeg);

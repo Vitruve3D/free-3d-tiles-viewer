@@ -16,7 +16,8 @@
  *
  *  Paramètres d'adresse :
  *    - `jeu`      un modèle de la liste (libre/jeuxDeDonnees.js) ;
- *    - `tileset`  l'adresse d'un tileset.json, ou d'un .glb nu ; il l'emporte ;
+ *    - `tileset`  l'adresse d'un tileset.json, d'un .glb nu ou d'un .copc.laz ;
+ *                 il l'emporte ;
  *    - `georef`   avec `tileset` : `none` (défaut), `local` ou `global` ;
  *    - `type`     avec `tileset` : `mesh`, `pointCloud` ou `bim` (facultatif) ;
  *    - `pbr`      avec `tileset` : `1` ou `0`, le modèle porte-t-il des

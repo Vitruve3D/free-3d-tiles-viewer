@@ -39,6 +39,8 @@ export const SOUS_SYSTEMES_A_LIBERER_AVANT_L_INTERFACE = Object.freeze([
     'hillshadePanel',
     // Tileset à tuile unique d'un GLB nu (core/GlbNu.js) : son adresse blob:.
     '_tuileUnique',
+    // Nuage COPC (core/SourceCopc.js) : lectures en cours, workers, adresse blob:.
+    '_copc',
 ]);
 
 /**

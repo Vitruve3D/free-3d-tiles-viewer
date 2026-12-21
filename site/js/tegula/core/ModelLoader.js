@@ -48,6 +48,7 @@ import { Chrono, chronoDemande } from '../shared/Chrono.js';
 import { libererSousSystemes } from './SousSystemes.js';
 import { adresseTilesetPourGlb, TilesetDeGlb } from './GlbNu.js';
 import { classerGlb } from '../shared/ClassementPbr.js';
+import { estCopc } from '../shared/Copc.js';
 import { estGlbNu } from '../shared/TuileUnique.js';
 import {
     poserLesPlugins,
@@ -542,6 +543,38 @@ function reconnaitreLePbr(v, doc) {
     v.hdri?.prechargerDefautPbr();
 }
 
+/**
+ * Ouvre un nuage COPC donné directement : lit son index (`core/SourceCopc.js`) et
+ * recharge par l'adresse `blob:` du tileset qui en est tiré. Le code de lecture
+ * n'est chargé que dans ce cas.
+ *
+ * ⚠️ La source est rangée sur le moteur AVANT la première lecture : un moteur
+ * détruit pendant l'ouverture l'annule.
+ *
+ * @param {TegulaModelLoader} chargeur
+ * @param {string} adresse  adresse du `.copc.laz`
+ */
+async function ouvrirUnCopc(chargeur, adresse) {
+    const v = chargeur.v;
+    try {
+        const { SourceCopc } = await import('./SourceCopc.js');
+        if (v._isDestroyed) return;
+
+        const source = new SourceCopc(new URL(adresse, document.baseURI).href);
+        libererSousSystemes(v, ['_copc']);
+        v._copc = source;
+        await source.ouvrir({ geolocalise: v.params.georefMode === 'global' });
+
+        // Moteur détruit, ou autre modèle demandé entre-temps.
+        if (v._copc !== source) return;
+        chargeur.load(source.url);
+    } catch (e) {
+        if (v._isDestroyed) return;
+        console.error('[COPC] ouverture impossible :', e);
+        v.emit('modelLoadFailed', { url: adresse, error: e });
+    }
+}
+
 export class TegulaModelLoader {
     /**
      * @param {object} viewer  l'instance `Tegula3D`, rangée dans `this.v`
@@ -558,7 +591,10 @@ export class TegulaModelLoader {
      * Un `.glb` nu passe d'abord par `ouvrirUnGlbNu`, qui fabrique son
      * tileset à tuile unique puis rappelle `load` avec l'adresse de celui-ci.
      *
-     * @param {string} modelPath  adresse du `tileset.json`, ou d'un `.glb`
+     * Un `.copc.laz` passe de même par `ouvrirUnCopc`.
+     *
+     * @param {string} modelPath  adresse du `tileset.json`, d'un `.glb` ou d'un
+     *                            `.copc.laz`
      */
     load(modelPath) {
         const v = this.v;
@@ -566,6 +602,12 @@ export class TegulaModelLoader {
             ouvrirUnGlbNu(this, modelPath);
             return;
         }
+        if (estCopc(modelPath)) {
+            ouvrirUnCopc(this, modelPath);
+            return;
+        }
+        // Le COPC d'un modèle précédent n'a plus rien à lire.
+        if (v._copc && v._copc.url !== modelPath) libererSousSystemes(v, ['_copc']);
 
         // 1. État du modèle précédent
         reinitialiserLEtat(v, modelPath);

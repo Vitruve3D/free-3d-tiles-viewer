@@ -33,7 +33,7 @@ import { libererSousSystemes } from './SousSystemes.js';
 import { greffonNoeudsVides } from '../shared/NoeudsVides.js';
 import { TegulaOcclusion } from '../tools/Occlusion.js';
 import { profilTactile } from '../shared/ReglagesEssai.js';
-import { poserMaxJobs, lireMaxJobs } from '../shared/Utils.js';
+import { poserMaxJobs, lireMaxJobs, plafonnerLaFile } from '../shared/Utils.js';
 import { estUnGlbEntier } from '../shared/TuileUnique.js';
 
 /**
@@ -43,7 +43,9 @@ import { estUnGlbEntier } from '../shared/TuileUnique.js';
  * @param {object} v  viewer
  */
 export function poserLesPlugins(v) {
-    // Plugins
+    // Nœuds d'un COPC : lus dans le fichier d'origine (core/SourceCopc.js).
+    if (v._copc) v.tilesRenderer.plugins.push(v._copc.greffon());
+
     // ⚠️ UNE TUILE UNIQUE ET LOURDE (GLB PBR conservé tel quel : 20 à 100 Mo) NE
     //    DONNE AUCUNE PROGRESSION : la barre est fondée sur les passes de la file,
     //    donc elle reste figée tout le téléchargement. On compte les octets du
@@ -268,6 +270,8 @@ export function poserLesFiles(v) {
             }
         }
     } catch { /* pas d'URL */ }
+    // Un COPC est lu chez un tiers, qui limite les requêtes.
+    if (v._copc) plafonnerLaFile(v.tilesRenderer.downloadQueue, v._copc.lecturesSimultanees);
     poserMaxJobs(v.tilesRenderer.downloadQueue, _files[0]);
     poserMaxJobs(v.tilesRenderer.parseQueue, _files[1]);
     poserMaxJobs(v.tilesRenderer.processNodeQueue, _files[2]);

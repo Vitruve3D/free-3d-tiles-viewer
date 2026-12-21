@@ -2,7 +2,7 @@
   "name": "free-3d-tiles-viewer",
   "private": true,
   "version": "0.1.0",
-  "description": "Free 3D Tiles viewer: 3D Tiles and PBR GLB display in the browser, with adaptive level-of-detail regulation.",
+  "description": "Free 3D Tiles viewer: 3D Tiles, PBR GLB and COPC point cloud display in the browser, with adaptive level-of-detail regulation.",
   "license": "MPL-2.0",
   "type": "module",
   "scripts": {
@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "3d-tiles-renderer": "0.5.4",
+    "laz-perf": "0.0.7",
+    "proj4": "2.23.0",
     "three": "0.186.0"
   },
   "devDependencies": {

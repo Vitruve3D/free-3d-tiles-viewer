@@ -434,11 +434,26 @@ export function compterLesRedemandes(viewer, libelle = 'tuiles') {
  * TOTAL, `maxJobsPerOrigin` borne par SERVEUR. Nos tuiles viennent toutes d'une
  * seule origine, les deux coïncident donc. Cela cesserait d'être vrai le jour où
  * un modèle servirait ses sous-tilesets depuis un autre hôte.
+ *
+ * ⚠️ UN PLAFOND POSÉ PAR `plafonnerLaFile` L'EMPORTE : la régulation demande
+ * jusqu'à 64 téléchargements, ce qu'un serveur tiers peut refuser.
  */
 export function poserMaxJobs(file, n) {
     if (!file) return;
-    if ('maxJobsPerOrigin' in file) file.maxJobsPerOrigin = n;
-    else file.maxJobs = n;
+    const permis = Math.min(n, file.tegulaPlafond ?? Infinity);
+    if ('maxJobsPerOrigin' in file) file.maxJobsPerOrigin = permis;
+    else file.maxJobs = permis;
+}
+
+/**
+ * Interdit à une file de dépasser `plafond` travaux simultanés, quoi que demande
+ * ensuite la régulation. Les travaux en attente restent dans la file, donc triés
+ * par priorité et abandonnés s'ils ne servent plus.
+ */
+export function plafonnerLaFile(file, plafond) {
+    if (!file) return;
+    file.tegulaPlafond = plafond;
+    poserMaxJobs(file, plafond);
 }
 
 /** Lit le plafond, quelle que soit la version de la bibliothèque. */

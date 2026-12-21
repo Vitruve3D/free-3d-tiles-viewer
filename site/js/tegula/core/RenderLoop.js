@@ -113,6 +113,22 @@ const REFERENCE_ZONE_FPS = 40;
 // bibliothèque.
 
 
+/**
+ * Résolution des tuiles pendant l'écran de chargement.
+ *
+ * ⚠️ LA CAMÉRA DU LOGO EST COLLÉE À L'ORIGINE, donc au milieu du modèle : à la
+ *    résolution de l'écran, elle ferait charger les tuiles les plus fines de
+ *    l'endroit, invisibles à la révélation. À un pixel, elle ne demande que la
+ *    première tuile, dont le cadrage a besoin. Le détail est demandé par la
+ *    caméra de la scène, enregistrée au chargement du modèle.
+ */
+function poserResolutionPendantLeLogo(v, camera, canvas) {
+    const deLaScene = camera === v.camera;
+    const largeur = deLaScene ? canvas.clientWidth || 1 : 1;
+    const hauteur = deLaScene ? canvas.clientHeight || 1 : 1;
+    v.tilesRenderer.setResolution(camera, largeur, hauteur);
+}
+
 export class TegulaRenderLoop {
     /**
      * @param {object} viewer - instance Tegula3D (propriétaire de l'état)
@@ -452,7 +468,7 @@ export class TegulaRenderLoop {
                 const canvas = v.renderer.domElement;
                 _cam.updateMatrixWorld();
                 v.tilesRenderer.setCamera(_cam);
-                v.tilesRenderer.setResolution(_cam, canvas.clientWidth || 1, canvas.clientHeight || 1);
+                poserResolutionPendantLeLogo(v, _cam, canvas);
                 // Nuages de points : pulse à ~60 fps (16 ms) pour saturer les queues
                 // rapidement. Mesh LOD : 100 ms suffisent (hiérarchie progressive).
                 v._bgPulseAt = performance.now() + (v.ModelType === 'pointCloud' ? 16 : 100);

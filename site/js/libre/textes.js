@@ -56,7 +56,7 @@ const TEXTES_PAGE = {
         'vue.pleinEcran': 'Plein écran',
 
         'adresse.titre': 'Ouvrir une adresse',
-        'adresse.champ': 'Adresse d\'un tileset.json ou d\'un fichier .glb',
+        'adresse.champ': 'Adresse d\'un tileset.json, d\'un fichier .glb ou .copc.laz',
         'adresse.georef': 'Position du modèle',
         'adresse.georef.global': 'Géoréférencé, sur le globe',
         'adresse.georef.local': 'Un site ou un bâtiment, en coordonnées locales',
@@ -102,7 +102,7 @@ const TEXTES_PAGE = {
         'vue.pleinEcran': 'Full screen',
 
         'adresse.titre': 'Open an address',
-        'adresse.champ': 'Address of a tileset.json or a .glb file',
+        'adresse.champ': 'Address of a tileset.json, a .glb or a .copc.laz file',
         'adresse.georef': 'Model position',
         'adresse.georef.global': 'Georeferenced, on the globe',
         'adresse.georef.local': 'A site or building, in local coordinates',

@@ -2,8 +2,8 @@
 
 **[Essayer la démonstration en ligne](https://demo.tegula.io)** · *[Read this guide in English](README.md)*
 
-Un viewer web pour les modèles 3D massifs : **3D Tiles** (1.0 et 1.1) et fichiers
-**GLB PBR**, en WebGPU avec repli sur WebGL. Il décide en continu quelles tuiles
+Un viewer web pour les modèles 3D massifs : **3D Tiles** (1.0 et 1.1), fichiers
+**GLB PBR** et nuages de points **COPC**, en WebGPU avec repli sur WebGL. Il décide en continu quelles tuiles
 charger et dessiner, selon la vue, la machine et la fluidité mesurée.
 
 C'est le cœur libre de [Tegula](https://tegula.io), un service d'hébergement de
@@ -26,7 +26,7 @@ des modèles lus directement chez leurs éditeurs ; la vue occupe le reste.
 ## Ouvrir son propre modèle
 
 **À la souris** : choisir *Ouvrir une adresse…*, coller l'adresse d'un fichier
-`tileset.json` ou `.glb`, et indiquer comment le modèle est situé.
+`tileset.json`, `.glb` ou `.copc.laz`, et indiquer comment le modèle est situé.
 
 **Par un lien**, qui se partage :
 
@@ -36,7 +36,7 @@ libre.html?tileset=<adresse>&georef=none
 
 | paramètre | valeurs | sens |
 |---|---|---|
-| `tileset` | une adresse | un `tileset.json`, ou un fichier `.glb` seul |
+| `tileset` | une adresse | un `tileset.json`, un fichier `.glb` seul ou un nuage `.copc.laz` |
 | `georef` | `none`, `local`, `global` | un objet ; un site en repère local ; un modèle placé sur le globe |
 | `type` | `mesh`, `pointCloud`, `bim` | facultatif |
 | `pbr` | `1`, `0` | facultatif : le modèle porte des matières physiques |
@@ -95,7 +95,7 @@ de lignes. Avec `npm run dev`, ouvrir `/minimal.html`. L'essentiel :
 
 | clé | obligatoire | contenu |
 |---|---|---|
-| `source` | oui | adresse du `tileset.json` ou du `.glb` |
+| `source` | oui | adresse du `tileset.json`, du `.glb` ou du `.copc.laz` |
 | `georef` | oui | `'none'`, `'local'` ou `'global'` |
 | `type` | | `'mesh'`, `'pointCloud'` ou `'bim'` |
 | `pbr` | | `true` ou `false` ; un `.glb` seul est reconnu automatiquement |
@@ -135,7 +135,8 @@ environnements lumineux sont lus à `/libs/` et `/hdri/`.
 Le serveur qui délivre les **modèles** doit :
 
 - autoriser les requêtes venues du domaine de la page (CORS), s'il est différent ;
-- de préférence, accepter les requêtes partielles (`Range`) pour les `.glb` ;
+- accepter les requêtes partielles (`Range`) : de préférence pour les `.glb`,
+  obligatoirement pour les `.copc.laz` ;
 - être en HTTPS : les navigateurs n'activent WebGPU que sur une page sécurisée
   (ou sur `localhost`).
 
@@ -152,6 +153,13 @@ Le viewer montre ce qu'on lui donne. Pour un résultat rapide et net :
   petites, et le modèle ne s'affine alors que de très près.
 
 Un `.glb` seul n'a pas de niveaux de détail : il est téléchargé et dessiné entier.
+
+Un nuage **COPC** (`.copc.laz`) est lu directement, par morceaux, chez celui qui
+le publie : seuls les points utiles à la vue sont téléchargés. Avec
+`georef=global`, il est posé sur le globe d'après la projection inscrite dans le
+fichier. Il est affiché dans ses couleurs s'il en porte, sinon selon la classe de
+ses points (sol, végétation, bâtiment, eau…). Les dalles du LiDAR HD de l'IGN
+s'ouvrent ainsi par leur adresse, une à la fois.
 
 ## En cas de problème
 

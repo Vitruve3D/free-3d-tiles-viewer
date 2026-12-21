@@ -7,8 +7,8 @@
  *  libre/FenetreAdresse.js , ouvrir un modèle par son adresse
  * ============================================================================
  *
- *  Rôle : la fenêtre `IncaPopup` où l'on colle l'adresse d'un tileset ou d'un
- *  .glb et où l'on dit comment le poser. Le formulaire est le gabarit
+ *  Rôle : la fenêtre `IncaPopup` où l'on colle l'adresse d'un tileset, d'un
+ *  .glb ou d'un .copc.laz et où l'on dit comment le poser. Le formulaire est le gabarit
  *  `#gabarit-adresse` de libre.html.
  *
  *  Dépendances : widgets/inca.window.js, libre/textes.js,
