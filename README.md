@@ -116,6 +116,12 @@ The code is written in French; these are the names you need:
 | `renderer` | the prepared WebGPU renderer; pass the same one for every model |
 | `userFeatures` | `[]` shows no panel; `['panel_settings']` shows the settings panel, which needs the styles of `site/css/libre.css` |
 
+## Reuse the windows and toolbars
+
+The windows and buttons of the demonstration come from two small libraries, which
+work without the viewer in any page: **[the guide](WIDGETS.md)** and
+**[examples to try](https://demo.tegula.io/widgets.html)**.
+
 ## Publish your page
 
 ```sh

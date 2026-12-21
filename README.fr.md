@@ -114,6 +114,13 @@ de lignes. Avec `npm run dev`, ouvrir `/minimal.html`. L'essentiel :
 | `renderer` | le moteur WebGPU préparé ; passer le même pour tous les modèles |
 | `userFeatures` | `[]` ne montre aucun panneau ; `['panel_settings']` montre les réglages, qui demandent les styles de `site/css/libre.css` |
 
+## Reprendre les fenêtres et les barres d'outils
+
+Les fenêtres et les boutons de la démonstration viennent de deux petites
+bibliothèques, utilisables sans le viewer dans n'importe quelle page :
+**[le guide](WIDGETS.fr.md)** et
+**[les exemples à essayer](https://demo.tegula.io/widgets.html)**.
+
 ## Publier sa page
 
 ```sh

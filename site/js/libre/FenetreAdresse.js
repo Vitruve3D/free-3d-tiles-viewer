@@ -11,10 +11,12 @@
  *  .glb et où l'on dit comment le poser. Le formulaire est le gabarit
  *  `#gabarit-adresse` de libre.html.
  *
- *  Dépendances : widgets/inca.window.js, libre/textes.js.
+ *  Dépendances : widgets/inca.window.js, libre/textes.js,
+ *  libre/exemples/apparence.js.
  * ==========================================================================*/
 
 import { IncaPopup } from '../widgets/inca.window.js';
+import { APPARENCE } from './exemples/apparence.js';
 import { texte, traduireFragment } from './textes.js';
 
 export class FenetreAdresse {
@@ -30,13 +32,7 @@ export class FenetreAdresse {
             modal: true,
             autoOpen: false,
             draggable: true,
-            borderRadius: '12px',
-            // Les couleurs viennent de la feuille de la page (css/libre.css).
-            themeFontFamily: 'var(--font-brand)',
-            themeHeaders: { background: 'var(--surface-2)', border: 'none' },
-            themeHeadersFontColor: 'var(--text)',
-            themeContentBackground: 'var(--surface)',
-            themeContentFontColor: 'var(--text)',
+            ...APPARENCE,
         });
 
         const gabarit = document.getElementById('gabarit-adresse').content.cloneNode(true);

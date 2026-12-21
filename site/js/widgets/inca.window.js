@@ -242,12 +242,6 @@ export class IncaPopup {
             this.params.displayFooter = true;
         }
 
-        // Layout mode : resizable par défaut, footer nécessaire pour les poignées
-        if (this.params.layout && this.params.resizable !== false) {
-            this.params.resizable     = true;
-            this.params.displayFooter = true;
-        }
-
         IncaPopup._initStyles();
         if (IncaPopup._registry.size === 0) document.addEventListener("keydown", IncaPopup._onEscape);
         IncaPopup._registry.set(this.params.id, this);
@@ -1428,6 +1422,8 @@ class LayoutManager {
         el.style.top      = `${Math.round(tPx)}px`;
         el.style.width    = `${Math.round(Math.max(wPx, win.params.minWidth  || 100))}px`;
         el.style.height   = `${Math.round(Math.max(hPx, win.params.minHeight || 60))}px`;
+        // Sans `left` ni `top` hors de `layout`, la fenêtre est née centrée : ce décalage n'a plus lieu d'être ici.
+        el.style.transform = 'none';
     }
 
     // ─── Tri topologique (Kahn) ──────────────────────────────────────────────

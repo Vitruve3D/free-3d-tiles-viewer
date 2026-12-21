@@ -37,6 +37,7 @@ const TEXTES_PAGE = {
         'page.code': 'Code source',
         'page.licenceCode': 'Code libre, Mozilla Public License 2.0. Chaque modèle est lu chez son éditeur, sous sa propre licence.',
         'page.langue': 'English',
+        'page.widgets': 'Fenêtres et barres d\'outils',
 
         'infos.auteur': 'Source',
         'infos.licence': 'Licence',
@@ -82,6 +83,7 @@ const TEXTES_PAGE = {
         'page.code': 'Source code',
         'page.licenceCode': 'Open code, Mozilla Public License 2.0. Each model is read from its publisher, under its own licence.',
         'page.langue': 'Français',
+        'page.widgets': 'Windows and toolbars',
 
         'infos.auteur': 'Source',
         'infos.licence': 'Licence',
@@ -129,6 +131,14 @@ export const LANGUE = (() => {
 const DICTIONNAIRE = { ...TEXTES_COEUR[LANGUE], ...TEXTES_PAGE[LANGUE] };
 
 /**
+ * Ajoute les textes propres à une autre page, avant `brancherLesTextes()`.
+ * @param {{fr: object, en: object}} textes
+ */
+export function ajouterTextes(textes) {
+    Object.assign(DICTIONNAIRE, textes[LANGUE]);
+}
+
+/**
  * Le texte d'une clé, paramètres `{nom}` remplacés ; la clé si elle est inconnue.
  * @param {string} cle
  * @param {object} [params]
@@ -170,4 +180,9 @@ export function brancherLesTextes() {
     definirTraducteur({ t: texte, traduire: traduireFragment, formaterNombre, formaterPixels });
     document.documentElement.lang = LANGUE;
     traduireFragment(document);
+
+    // Un lien vers l'autre page du viewer libre garde la langue choisie.
+    for (const lien of document.querySelectorAll('a[data-page]')) {
+        lien.href = `${lien.dataset.page}?lang=${LANGUE}`;
+    }
 }

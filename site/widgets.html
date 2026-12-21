@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  widgets.html , exemples des widgets Inca window et Inca tools
+  SPDX-License-Identifier: MPL-2.0 (voir le fichier LICENSE)
+
+  Chaque exemple est vivant, avec son code à côté. Le comportement est dans
+  js/libre/pageWidgets.js, les exemples dans js/libre/exemples/, les textes dans
+  js/libre/textesWidgets.js. Construite avec libre.html (vite.libre.config.js).
+
+  Pas de modèle 3D ici : la page ne charge pas le viewer.
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Free 3D Tiles Viewer</title>
+  <!-- Icône vide : évite au navigateur de demander /favicon.ico. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/inca.window.css">
+  <link rel="stylesheet" href="css/inca.tools.css">
+  <link rel="stylesheet" href="css/libre.css">
+  <link rel="stylesheet" href="css/widgets.css">
+</head>
+<body class="page-widgets">
+
+  <header>
+    <nav>
+      <a href="libre.html" data-page="libre.html" data-i18n="widgets.retour"></a>
+      <button type="button" id="langue" class="bouton-discret" data-i18n="page.langue"></button>
+    </nav>
+    <h1 data-i18n="widgets.titre"></h1>
+    <p data-i18n="widgets.intro"></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="titre-fenetre">
+      <h2 id="titre-fenetre" data-i18n="widgets.fenetre"></h2>
+      <p data-i18n="widgets.fenetre.role"></p>
+      <p class="aide" data-i18n="widgets.zone"></p>
+      <div id="exemples-fenetre"></div>
+    </section>
+
+    <section aria-labelledby="titre-outils">
+      <h2 id="titre-outils" data-i18n="widgets.outils"></h2>
+      <p data-i18n="widgets.outils.role"></p>
+      <div id="exemples-outils"></div>
+    </section>
+
+    <section id="couleurs" aria-labelledby="titre-couleurs">
+      <h2 id="titre-couleurs" data-i18n="widgets.couleurs"></h2>
+      <p data-i18n="widgets.couleurs.aide"></p>
+      <div class="code">
+        <button type="button" class="copier bouton-discret" data-i18n="widgets.copier"></button>
+        <pre tabindex="0"><code></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="widgets.licence"></span>
+    <a id="guide" href="https://github.com/Vitruve3D/free-3d-tiles-viewer/blob/main/WIDGETS.md" target="_blank" rel="noopener" data-i18n="widgets.guide"></a>
+    <a href="https://github.com/Vitruve3D/free-3d-tiles-viewer" target="_blank" rel="noopener" data-i18n="page.code"></a>
+  </footer>
+
+  <template id="gabarit-exemple">
+    <article class="exemple">
+      <h3></h3>
+      <p class="exemple-aide"></p>
+      <div class="zone">
+        <button type="button" class="bouton-principal"></button>
+        <output></output>
+      </div>
+      <div class="code">
+        <button type="button" class="copier bouton-discret" data-i18n="widgets.copier"></button>
+        <pre tabindex="0"><code></code></pre>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="js/libre/pageWidgets.js"></script>
+</body>
+</html>

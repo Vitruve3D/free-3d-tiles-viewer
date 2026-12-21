@@ -1,0 +1,133 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+/* ============================================================================
+   widgets.css , la page d'exemples des widgets (site/widgets.html)
+
+   Complète css/libre.css, qui porte les couleurs et les boutons. Chaque exemple
+   met sa zone d'essai à gauche et son code à droite ; l'une au-dessus de l'autre
+   sur un écran étroit.
+
+   ⚠️ Les règles du corps passent par `body.page-widgets` : libre.css y pose la
+      grille de la page du viewer.
+   ========================================================================== */
+
+body.page-widgets {
+    display: block;
+    height: auto;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 28px clamp(16px, 4vw, 40px) 48px;
+}
+
+/* ── Titres et textes ────────────────────────────────────────────────────── */
+
+.page-widgets nav { display: flex; justify-content: space-between; gap: 16px; }
+.page-widgets h1 { margin: 28px 0 0; font-size: clamp(28px, 4vw, 38px); font-weight: 500; line-height: 1.15; }
+.page-widgets h2 { margin: 56px 0 0; font-size: 25px; font-weight: 500; }
+.page-widgets h3 { margin: 0; font-size: 18px; font-weight: 500; }
+.page-widgets header p,
+.page-widgets section > p { max-width: 68ch; margin: 10px 0 0; }
+
+.page-widgets footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+/* ── Un exemple ──────────────────────────────────────────────────────────── */
+
+.exemple {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    /* Titre et explication à gauche, au-dessus de la zone ; le code à droite. */
+    grid-template-rows: auto auto 1fr;
+    column-gap: 28px;
+    margin-top: 36px;
+}
+.exemple-aide { margin: 4px 0 14px; color: var(--muted); }
+.exemple .code { grid-column: 2; grid-row: 1 / -1; }
+
+/* La zone d'essai. `isolation` garde dans la zone les fenêtres qui y vivent. */
+.zone {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 280px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+.zone output { min-height: 1.5em; }
+
+/* ── Le code ─────────────────────────────────────────────────────────────── */
+
+.code { position: relative; min-width: 0; }
+#couleurs .code { margin-top: 16px; max-width: 640px; }
+.code pre {
+    margin: 0;
+    max-height: 460px;
+    overflow: auto;
+    padding: 38px 18px 16px;     /* la première ligne passe sous « Copier » */
+    border-radius: 10px;
+    background: #0e1115;
+    font: 13.5px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    tab-size: 4;
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-3) transparent;
+}
+.copier {
+    position: absolute;
+    top: 6px;
+    right: 14px;
+    padding: 4px 8px;
+    background: #0e1115;
+}
+
+/* ── L'intérieur des fenêtres d'exemple ──────────────────────────────────── */
+
+.inca-popup-content > p,
+.inca-popup-tab-panel > p { margin: 14px 18px; }
+.inca-popup-tabbar { background: var(--surface-2); }
+.inca-popup-tab { padding: 9px 10px; font-size: 14px; }
+.inca-popup-tab.active { box-shadow: inset 0 -2px 0 var(--accent); }
+
+.inca-popup-footer button {
+    padding: 4px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-3);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+.inca-popup-footer button:hover { border-color: var(--accent); }
+
+#menu-ancre button {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+#menu-ancre button:hover { background: var(--surface-2); }
+
+@media (max-width: 860px) {
+    .exemple { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .exemple .code { grid-column: 1; grid-row: auto; margin-top: 14px; }
+}

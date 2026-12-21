@@ -3,8 +3,9 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 /**
- * vite.config.js , construction des deux pages de Free 3D Tiles Viewer : la
- * démonstration (libre.html) et l'exemple minimal (minimal.html).
+ * vite.config.js , construction des trois pages de Free 3D Tiles Viewer : la
+ * démonstration (libre.html), l'exemple minimal (minimal.html) et les exemples
+ * de fenêtres et de barres d'outils (widgets.html).
  *
  * Sortie dans `dist/`. Les décodeurs Draco et Basis (lus à l'adresse /libs/)
  * sont copiés depuis le paquet three ; les environnements lumineux et le
@@ -34,6 +35,7 @@ export default defineConfig({
       input: {
         libre: path.resolve(ici, 'site/libre.html'),
         minimal: path.resolve(ici, 'site/minimal.html'),
+        widgets: path.resolve(ici, 'site/widgets.html'),
       },
     },
   },
