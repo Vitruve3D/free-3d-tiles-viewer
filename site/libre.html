@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+  libre.html , page de démonstration du viewer libre (cœur seul)
+  SPDX-License-Identifier: MPL-2.0 (voir le fichier LICENSE)
+
+  Une colonne (modèles, infos, navigation, réglages) et la vue 3D, ouverte par la
+  façade du cœur (js/tegula/TegulaViewer.js), sans la coque ni les modules du
+  produit. Construite par `npm run build:libre` (vite.libre.config.js), jamais
+  par la construction du site.
+
+  Tout le comportement est dans js/libre/demo.js, dont l'en-tête décrit les
+  paramètres d'adresse ; les textes sont dans js/libre/textes.js (`data-i18n`).
+
+  La classe `tegula-embed` du corps place la boussole du cœur dans le coin bas
+  droit de la vue : ailleurs, elle se cale sur la barre d'outils, qui est ici
+  dans la colonne.
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Free 3D Tiles Viewer</title>
+  <!-- Icône vide : évite au navigateur de demander /favicon.ico. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/inca.window.css">
+  <link rel="stylesheet" href="css/inca.tools.css">
+  <link rel="stylesheet" href="css/libre.css">
+</head>
+<body class="tegula-embed">
+
+  <main id="vue">
+    <div id="viewer"></div>
+    <p id="avis" role="status" hidden></p>
+  </main>
+
+  <aside id="colonne">
+    <header>
+      <h1>Free 3D Tiles Viewer</h1>
+      <p data-i18n="page.accroche"></p>
+      <a href="https://tegula.io/cat.html" target="_blank" rel="noopener" data-i18n="page.tegula"></a>
+    </header>
+
+    <section aria-labelledby="titre-modeles">
+      <div class="tete-section">
+        <h2 id="titre-modeles" data-i18n="page.modeles"></h2>
+        <button type="button" id="ouvrir-adresse" class="bouton-discret" data-i18n="page.adresse"></button>
+      </div>
+      <ul id="liste"></ul>
+    </section>
+
+    <section aria-labelledby="titre-infos">
+      <h2 id="titre-infos" data-i18n="page.infos"></h2>
+      <div id="infos"></div>
+    </section>
+
+    <section aria-labelledby="titre-navigation">
+      <h2 id="titre-navigation" data-i18n="page.navigation"></h2>
+      <div id="navigation"></div>
+      <p class="aide aide-souris" data-i18n="page.navigation.aide"></p>
+      <p class="aide aide-doigt" data-i18n="page.navigation.aideTactile"></p>
+    </section>
+
+    <section aria-labelledby="titre-reglages">
+      <h2 id="titre-reglages" data-i18n="page.reglages"></h2>
+      <div id="reglages"></div>
+    </section>
+
+    <footer>
+      <p data-i18n="page.licenceCode"></p>
+      <p>
+        <a href="https://github.com/Vitruve3D/free-3d-tiles-viewer" target="_blank" rel="noopener" data-i18n="page.code"></a>
+        <a href="https://tegula.io" target="_blank" rel="noopener">tegula.io</a>
+        <button type="button" id="langue" class="bouton-discret" data-i18n="page.langue"></button>
+      </p>
+    </footer>
+  </aside>
+
+  <template id="gabarit-adresse">
+    <form class="formulaire-adresse">
+      <label>
+        <span data-i18n="adresse.champ"></span>
+        <input name="source" type="url" required placeholder="https://…/tileset.json" autocomplete="off">
+      </label>
+      <label>
+        <span data-i18n="adresse.georef"></span>
+        <select name="georef">
+          <option value="global" data-i18n="adresse.georef.global"></option>
+          <option value="local" data-i18n="adresse.georef.local"></option>
+          <option value="none" data-i18n="adresse.georef.none"></option>
+        </select>
+      </label>
+      <p class="aide" data-i18n="adresse.aide"></p>
+      <button type="submit" class="bouton-principal" data-i18n="adresse.ouvrir"></button>
+    </form>
+  </template>
+
+  <script type="module" src="js/libre/demo.js"></script>
+</body>
+</html>

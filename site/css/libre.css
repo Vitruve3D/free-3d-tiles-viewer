@@ -1,0 +1,342 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+/* ============================================================================
+   libre.css , la page de démonstration du viewer libre (site/libre.html)
+
+   Un tiers de colonne, deux tiers de vue 3D ; sur un écran étroit, la vue passe
+   au-dessus et la colonne défile avec la page. Autonome : elle n'emprunte rien
+   aux feuilles du produit et habille elle-même les widgets inca (variables
+   ci-dessous) et le panneau Réglages du cœur (classes `tg-*`).
+
+   Police : Jost, déclarée par inca.window.css.
+   ========================================================================== */
+
+:root {
+    /* Surfaces, de la plus profonde à la plus proche */
+    --fond: #14171c;
+    --surface: #1b1f25;
+    --surface-2: #242a32;
+    --surface-3: #2e353f;
+    --border: #353d48;
+
+    /* Textes et accent */
+    --text: #e9ebe6;
+    --muted: #a9b0b8;
+    --accent: #f0894c;
+    --accent-voile: rgba(240, 137, 76, .16);
+
+    --font-brand: "Jost", system-ui, "Segoe UI", sans-serif;
+
+    /* Variables lues par les widgets inca.tools et inca.window */
+    --tool-bg: var(--surface-2);
+    --tool-border: var(--border);
+    --tool-active-bg: var(--accent-voile);
+    --tool-active-text: var(--accent);
+    --comp-soft: var(--surface-3);
+    --panel-bg: var(--surface);
+    --panel-text: var(--text);
+    --panel-border: transparent;
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100dvh;
+    display: grid;
+    /* La colonne tient un tiers, sans descendre sous la largeur de sa barre
+       d'outils ni s'étirer sur un très grand écran. */
+    grid-template-columns: clamp(330px, 33.333%, 540px) minmax(0, 1fr);
+    background: var(--fond);
+    color: var(--text);
+    font: 400 15px/1.5 var(--font-brand);
+}
+
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── La vue 3D ───────────────────────────────────────────────────────────── */
+
+#vue {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    overflow: hidden;
+    background: #001425;
+}
+
+#viewer { position: absolute; inset: 0; }
+
+#viewer canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    /* Le glissé au doigt appartient au viewer, pas au défilement de la page. */
+    touch-action: none;
+}
+#viewer canvas:active { cursor: grabbing; }
+
+/* Les panneaux du cœur ne se montrent pas sur la vue : la page a son bloc Infos,
+   et les Réglages rejoignent la colonne (js/libre/demo.js). */
+#viewer > .tg-info-panel,
+#viewer > #settings-panel { display: none; }
+
+#avis {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 200;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    margin: 0;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+#avis[hidden] { display: none; }
+#avis.est-erreur { border-color: var(--accent); }
+
+/* ── La colonne ──────────────────────────────────────────────────────────── */
+
+#colonne {
+    grid-column: 1;
+    grid-row: 1;
+    overflow-y: auto;
+    padding: 24px clamp(16px, 6%, 28px);
+    border-right: 1px solid var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-3) transparent;
+}
+
+#colonne h1 { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.2; }
+#colonne header p { margin: 6px 0 10px; color: var(--muted); }
+#colonne section { margin-top: 24px; }
+
+#colonne h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.tete-section { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.aide { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.aide-doigt { display: none; }
+
+.bouton-discret {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* La liste des modèles */
+#liste { margin: 0; padding: 0; list-style: none; }
+
+.jeu {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0 12px;
+    width: 100%;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.jeu:hover { background: var(--surface-2); }
+.jeu[aria-current] { background: var(--accent-voile); }
+.jeu-titre { font-weight: 500; }
+.jeu-lieu { color: var(--muted); font-size: 14px; }
+
+/* Les infos du modèle ouvert */
+#infos { padding: 14px 16px; border-radius: 10px; background: var(--surface); }
+.infos-titre { margin: 0; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
+.infos-lieu { margin: 0; color: var(--muted); }
+.infos-description { margin: 8px 0 0; }
+.infos-lignes {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px 14px;
+    margin: 12px 0;
+}
+.infos-lignes dt { color: var(--muted); }
+.infos-lignes dd { margin: 0; overflow-wrap: anywhere; }
+
+/* La barre de navigation : inca.tools la prévoit flottante, elle est ici dans
+   le fil de la colonne, à toutes les largeurs. */
+#navigation .IncaToolbar.horizontal {
+    position: static !important;
+    flex-flow: row wrap;
+    width: auto;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+#navigation .inca-tool { position: relative; width: 40px; height: 40px; margin: 0; }
+#navigation .inca-tool svg { width: 26px; height: 26px; }
+
+#colonne footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+}
+#colonne footer p { margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+
+/* ── Le panneau Réglages du cœur, dans la colonne ────────────────────────── */
+
+/* Son en-tête (titre, repli) fait double emploi avec celui de la section. */
+#reglages .panel-header,
+#reglages .cachee { display: none !important; }
+
+/* Tant que le modèle charge, les réglages n'agissent sur rien. */
+#reglages .tg-panel--attente { opacity: .45; pointer-events: none; }
+#reglages:empty::after { content: "…"; color: var(--muted); }
+
+.reglages-groupe { border-top: 1px solid var(--border); }
+.reglages-groupe:last-of-type { border-bottom: 1px solid var(--border); }
+.reglages-groupe > summary { padding: 11px 2px; font-weight: 500; cursor: pointer; }
+.reglages-groupe[open] { padding-bottom: 14px; }
+
+/* Marge basse et non haute : une section masquée par le cœur ne laisse rien. */
+.tg-section { padding: 0 2px; margin-bottom: 20px; }
+.tg-section:last-child { margin-bottom: 0; }
+.tg-section-title { margin-bottom: 6px; color: var(--muted); }
+.tg-hint, .detail-level-hint { margin-top: 6px; color: var(--muted); font-size: 14px; }
+
+/* Interrupteur */
+.tg-toggle-label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.tg-switch {
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: 38px;
+    height: 22px;
+    margin: 0;
+    border-radius: 11px;
+    background: var(--surface-3);
+    cursor: pointer;
+    transition: background .15s;
+}
+.tg-switch::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--text);
+    transition: transform .15s;
+}
+.tg-switch:checked { background: var(--accent); }
+.tg-switch:checked::before { transform: translateX(16px); }
+.tg-switch:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Curseur : libellé et valeur sur une ligne, glissière dessous */
+.tg-slider-wrapper, .tg-slider-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0 12px;
+    margin-top: 10px;
+}
+.tg-slider { grid-column: 1 / -1; grid-row: 2; width: 100%; margin: 4px 0 0; accent-color: var(--accent); }
+.tg-slider-value { grid-column: 2; grid-row: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
+.detail-level-labels { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 14px; }
+.detail-level-hint { grid-column: 1 / -1; }
+
+.tg-color-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.tg-color { width: 44px; height: 28px; padding: 2px; border: 1px solid var(--border); border-radius: 6px; background: none; }
+
+/* Choix exclusifs (définition de rendu, environnement lumineux) */
+.tg-seg {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+    gap: 6px;
+}
+.tg-seg-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 38px;
+    padding: 6px 4px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.2;
+    cursor: pointer;
+}
+.tg-seg-btn img { width: 48px; height: 24px; border-radius: 3px; object-fit: cover; }
+.tg-seg-btn:hover { color: var(--text); }
+.tg-seg-btn.is-active { border-color: var(--accent); background: var(--accent-voile); color: var(--text); }
+
+/* ── La fenêtre d'adresse ────────────────────────────────────────────────── */
+
+.tg-select,
+.formulaire-adresse input,
+.formulaire-adresse select {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--fond);
+    color: var(--text);
+    font: inherit;
+}
+.formulaire-adresse { display: grid; gap: 16px; padding: 20px 22px; }
+.formulaire-adresse label { display: grid; gap: 6px; }
+.formulaire-adresse input, .formulaire-adresse select { width: 100%; }
+.formulaire-adresse .aide { margin: 0; }
+
+.bouton-principal {
+    justify-self: center;
+    padding: 9px 28px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #1b1206;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ── Écran étroit : la vue au-dessus, la colonne dessous ─────────────────── */
+
+@media (max-width: 800px) {
+    body { display: block; height: auto; }
+    /* Fixée en haut : on règle et on regarde en même temps. */
+    #vue { position: sticky; top: 0; z-index: 10; height: 52dvh; }
+    #colonne { overflow: visible; border-right: 0; }
+}
+
+/* L'aide suit le dispositif de pointage, pas la largeur. */
+@media (pointer: coarse) {
+    .aide-souris { display: none; }
+    .aide-doigt { display: block; }
+    #navigation .IncaToolbar.horizontal { gap: 5px; }
+    #navigation .inca-tool { width: 44px; height: 44px; }
+}

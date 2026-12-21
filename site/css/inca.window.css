@@ -1,0 +1,233 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+/*
+ * Tegula – Styles pour Inca3D (c) 2025
+ * Licence : Mozilla Public License 2.0 (MPL-2.0), voir le fichier LICENSE.
+ *
+ * Refactorisé 2026-05 :
+ *   - Fusion des deux blocs .inca-popup (définition + animation) en un seul
+ *   - Suppression de border-bottom/border-top déclarés deux fois dans header/footer
+ *   - Suppression de font-size invalide dans @font-face
+ *   - Uniformisation font-family vers la police de marque (Jost depuis 2026-12)
+ *   - Suppression du bloc @media tablettes .col-lg-5th (déjà dans v3d.core.css)
+ *   - Correction chemin image resize (relatif depuis css/)
+ */
+
+/* ═══════════════════════════════════════════════
+   POLICE
+   ═══════════════════════════════════════════════ */
+/* Jost (SIL OFL 1.1), police variable, graisses 400 à 900 (les demandes plus légères sont ramenées à 400). */
+@font-face {
+    font-family: "Jost";
+    src: url("../fonts/jost-latin-wght-normal.woff2") format("woff2");
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Jost";
+    src: url("../fonts/jost-latin-ext-wght-normal.woff2") format("woff2");
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+
+/* ═══════════════════════════════════════════════
+   POPUP — CONTENEUR PRINCIPAL
+   ═══════════════════════════════════════════════ */
+.inca-popup {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0);
+    border: 1px solid var(--border);
+    box-shadow: 0px 5px 7px rgba(0, 0, 0, 0.5);
+    width: 70%;
+    height: 80%;
+    /* Animation d'apparition/disparition */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+.inca-popup.visible {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.inca-popup.no-shadow {
+    box-shadow: none !important;
+}
+
+.inca-popup,
+.inca-popup-content,
+.inca-popup-footer {
+    box-sizing: border-box;
+}
+
+
+/* ═══════════════════════════════════════════════
+   POPUP — EN-TÊTE
+   ═══════════════════════════════════════════════ */
+.inca-popup-header {
+    font-family: var(--font-brand);
+    font-size: 1.3em;
+    letter-spacing: 0.1em;
+    height: 40px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--surface-2);
+    /* Une seule déclaration border-bottom (suppression du doublon ligne 42) */
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    cursor: move;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.inca-popup-header .inca-title {
+    font-size: 0.85em;
+    letter-spacing: 0.3pt;
+}
+
+
+/* ═══════════════════════════════════════════════
+   POPUP — CONTENU
+   ═══════════════════════════════════════════════ */
+.inca-popup-content {
+    flex: 1;
+    padding: 0;
+    overflow: auto;
+    background: var(--panel-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    font-family: var(--font-brand);
+    color: var(--panel-text);
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
+
+/* ═══════════════════════════════════════════════
+   POPUP — PIED DE PAGE
+   ═══════════════════════════════════════════════ */
+.inca-popup-footer {
+    height: 40px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    background-color: var(--surface-2);
+    /* Une seule déclaration border-top (suppression du doublon ligne 79) */
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    cursor: default;
+    position: relative;
+    flex-shrink: 0;
+}
+
+
+/* ═══════════════════════════════════════════════
+   POPUP — BOUTONS D'EN-TÊTE (fermer / plein écran)
+   ═══════════════════════════════════════════════ */
+.inca-popup-close-button,
+.fullscreen {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+    position: absolute;
+    top: 4px;
+}
+
+.inca-popup-close-button:hover,
+.fullscreen:hover {
+    opacity: 1;
+}
+
+.inca-popup-close-button {
+    right: 4px;
+}
+
+.inca-popup-close-button::before,
+.fullscreen::before {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text);
+}
+
+.inca-popup-close-button::before {
+    content: "✕";
+    font-size: 16px;
+}
+
+.fullscreen {
+    right: 40px;
+}
+
+.fullscreen::before {
+    content: "⛶";
+    font-size: 16px;
+}
+
+
+/* ═══════════════════════════════════════════════
+   POPUP — POIGNÉE DE REDIMENSIONNEMENT
+   ═══════════════════════════════════════════════ */
+.inca-popup-resize {
+    width: 20px;
+    height: 20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: se-resize;
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    /* Chemin relatif depuis le dossier css/ */
+    background-image: url('images/resize.png');
+    background-position: center;
+    opacity: 0.7;
+}
+
+
+/* ═══════════════════════════════════════════════
+   OVERLAY MODAL
+   ═══════════════════════════════════════════════ */
+#linca-modal {
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+#linca-modal.visible {
+    opacity: 0.6;
+}
+
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE — MOBILES (< 768px)
+   ═══════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .inca-popup-header .inca-title {
+        font-size: 0.7em;
+        letter-spacing: 0.2pt;
+    }
+}

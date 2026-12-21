@@ -1,0 +1,222 @@
+<div class="tg-panel-toggleable bottom-right" id="settings-panel">
+  <div class="panel-header">
+    <div class="tg-panel-title" data-i18n="panel.reglages.titre">Réglages</div>
+    <span class="tg-spinner panel-attente-voyant"
+          data-i18n-attr="title:panel.attente" title="Chargement du modèle…"></span>
+    <button id="toggleSettings" class="panel-toggle-btn">⤢</button>
+  </div>
+  <div class="tools-content" id="settings-content">
+    <details class="reglages-groupe" id="grp-atmosphere">
+      <summary data-i18n="reglages.groupe.atmosphere">Atmosphère</summary>
+    <div class="tg-section tools-section" id="sky-section">
+      <div class="tg-section-title" data-i18n="reglages.ciel">Ciel et atmosphère</div>
+      <label class="tg-toggle-label">
+        <input type="checkbox" id="toggleSky" class="tg-switch" />
+        <span data-i18n="reglages.ciel.afficher">Afficher le ciel</span>
+      </label>
+      <div id="sky-controls" style="display:none; margin-top:8px;">
+        <div class="tg-slider-wrapper">
+          <label class="tg-slider-label" for="skyElevation" data-i18n="reglages.ciel.elevation">Hauteur du soleil</label>
+          <input type="range" id="skyElevation" class="tg-slider" min="-90" max="88" step="1" value="20" />
+          <span id="skyElevationValue" class="tg-slider-value">20</span>
+        </div>
+        <div class="tg-slider-wrapper">
+          <label class="tg-slider-label" for="skyAzimuth" data-i18n="reglages.ciel.azimut">Azimut du soleil</label>
+          <input type="range" id="skyAzimuth" class="tg-slider" min="0" max="360" step="1" value="150" />
+          <span id="skyAzimuthValue" class="tg-slider-value">150</span>
+        </div>
+        <div class="tg-slider-wrapper">
+          <label class="tg-slider-label" for="skyTurbidity" data-i18n="reglages.ciel.turbidite">Turbidité</label>
+          <input type="range" id="skyTurbidity" class="tg-slider" min="0.1" max="10" step="0.1" value="0.5" />
+          <span id="skyTurbidityValue" class="tg-slider-value">0.5</span>
+        </div>
+        <div class="tg-slider-wrapper">
+          <label class="tg-slider-label" for="skyRayleigh" data-i18n="reglages.ciel.rayleigh">Diffusion (bleu du ciel)</label>
+          <input type="range" id="skyRayleigh" class="tg-slider" min="0" max="4" step="0.05" value="0.5" />
+          <span id="skyRayleighValue" class="tg-slider-value">0.5</span>
+        </div>
+        <div class="tg-slider-wrapper">
+          <label class="tg-slider-label" for="skyMie" data-i18n="reglages.ciel.halo">Halo du soleil</label>
+          <input type="range" id="skyMie" class="tg-slider" min="0" max="0.05" step="0.001" value="0.003" />
+          <span id="skyMieValue" class="tg-slider-value">0.003</span>
+        </div>
+        <div class="tg-slider-wrapper">
+          <label class="tg-slider-label" for="skyMieG" data-i18n="reglages.ciel.haloEtendue">Étalement du halo</label>
+          <input type="range" id="skyMieG" class="tg-slider" min="0" max="0.99" step="0.01" value="0.5" />
+          <span id="skyMieGValue" class="tg-slider-value">0.50</span>
+        </div>
+        <div class="tg-slider-row">
+          <label class="tg-slider-label" for="skyClouds" data-i18n="reglages.ciel.nuages">Nuages</label>
+          <input type="range" id="skyClouds" class="tg-slider" min="0" max="100" step="1" value="0" />
+          <span id="skyCloudsValue" class="tg-slider-value">0</span>
+        </div>
+        <div class="tg-color-row">
+          <label class="tg-slider-label" for="skyCloudColor" data-i18n="reglages.ciel.nuagesCouleur">Couleur des nuages</label>
+          <input type="color" id="skyCloudColor" class="tg-color" value="#f2f2f2" />
+        </div>
+        <label class="tg-toggle-label" style="margin-top:10px;">
+          <input type="checkbox" id="toggleSunLight" class="tg-switch" />
+          <span data-i18n="reglages.ciel.lierEclairage">Lier l'éclairage au soleil</span>
+        </label>
+        <div id="ciel-ambiance" style="display:none; margin-top:8px;">
+          <label class="tg-toggle-label">
+            <input type="checkbox" id="toggleCielAmbiance" class="tg-switch" />
+            <span data-i18n="reglages.ciel.ambiance">Ciel comme ambiance</span>
+          </label>
+          <div id="ciel-ambiance-controls" style="display:none; margin-top:8px;">
+            <div class="tg-slider-wrapper">
+              <label class="tg-slider-label" for="cielAmbiancePart" data-i18n="reglages.ciel.ambiancePart">Part du ciel</label>
+              <input type="range" id="cielAmbiancePart" class="tg-slider" min="0" max="100" step="1" value="70" />
+              <span id="cielAmbiancePartValue" class="tg-slider-value">70</span>
+            </div>
+            <div class="tg-slider-wrapper">
+              <label class="tg-slider-label" for="cielAmbianceBlancs" data-i18n="reglages.ciel.ambianceBlancs">Équilibre des blancs</label>
+              <input type="range" id="cielAmbianceBlancs" class="tg-slider" min="0" max="100" step="1" value="80" />
+              <span id="cielAmbianceBlancsValue" class="tg-slider-value">80</span>
+            </div>
+          </div>
+        </div>
+        <div id="soleil-reel" style="display:none; margin-top:12px;">
+          <label class="tg-toggle-label">
+            <input type="checkbox" id="toggleSoleilReel" class="tg-switch" />
+            <span data-i18n="reglages.ciel.soleilReel">Ensoleillement réel</span>
+          </label>
+          <div id="soleil-controls" style="display:none; margin-top:8px;">
+            <div class="tg-color-row">
+              <label class="tg-slider-label" for="soleilDate" data-i18n="reglages.ciel.date">Date</label>
+              <input type="date" id="soleilDate" class="tg-select" />
+            </div>
+            <div class="tg-slider-wrapper">
+              <label class="tg-slider-label" for="soleilHeure" data-i18n="reglages.ciel.heure">Heure locale</label>
+              <input type="range" id="soleilHeure" class="tg-slider" min="0" max="1439" step="5" value="720" />
+              <span id="soleilHeureValue" class="tg-slider-value">12:00</span>
+            </div>
+            <div class="tg-hint" id="soleilFuseau"></div>
+            <div class="tg-hint" id="soleilLecture"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tg-section tools-section" id="hdri-section" style="display:none;">
+      <div class="tg-section-title" data-i18n="reglages.hdri">Éclairage d'environnement</div>
+      <div class="tg-seg" id="hdriSeg" role="group">
+        <button type="button" class="tg-seg-btn is-active" data-hdri="">
+          <span data-i18n="reglages.hdri.aucun">Aucun</span>
+        </button>
+        <button type="button" class="tg-seg-btn" data-hdri="studio-doux">
+          <img src="/hdri/vignettes/studio-doux.jpg" alt="" width="48" height="24" />
+          <span data-i18n="reglages.hdri.studio-doux">Studio doux</span>
+        </button>
+        <button type="button" class="tg-seg-btn" data-hdri="studio-contraste">
+          <img src="/hdri/vignettes/studio-contraste.jpg" alt="" width="48" height="24" />
+          <span data-i18n="reglages.hdri.studio-contraste">Studio contrasté</span>
+        </button>
+        <button type="button" class="tg-seg-btn" data-hdri="salle-musee">
+          <img src="/hdri/vignettes/salle-musee.jpg" alt="" width="48" height="24" />
+          <span data-i18n="reglages.hdri.salle-musee">Salle de musée</span>
+        </button>
+        <button type="button" class="tg-seg-btn" data-hdri="ciel-couvert">
+          <img src="/hdri/vignettes/ciel-couvert.jpg" alt="" width="48" height="24" />
+          <span data-i18n="reglages.hdri.ciel-couvert">Ciel couvert</span>
+        </button>
+        <button type="button" class="tg-seg-btn" data-hdri="loft">
+          <img src="/hdri/vignettes/loft.jpg" alt="" width="48" height="24" />
+          <span data-i18n="reglages.hdri.loft">Loft</span>
+        </button>
+        <button type="button" class="tg-seg-btn" data-hdri="ciel-clair">
+          <img src="/hdri/vignettes/ciel-clair.jpg" alt="" width="48" height="24" />
+          <span data-i18n="reglages.hdri.ciel-clair">Ciel clair</span>
+        </button>
+        <button type="button" class="tg-seg-btn" data-hdri="coucher-soleil">
+          <img src="/hdri/vignettes/coucher-soleil.jpg" alt="" width="48" height="24" />
+          <span data-i18n="reglages.hdri.coucher-soleil">Coucher de soleil</span>
+        </button>
+        <button type="button" class="tg-seg-btn" data-hdri="studio-neutre">
+          <img src="/hdri/vignettes/studio-neutre.jpg" alt="" width="48" height="24" />
+          <span data-i18n="reglages.hdri.studio-neutre">Studio neutre</span>
+        </button>
+      </div>
+      <div id="hdri-controls" style="display:none; margin-top:8px;">
+        <div class="tg-slider-wrapper">
+          <label class="tg-slider-label" for="hdriIntensite" data-i18n="commun.intensite">Intensité</label>
+          <input type="range" id="hdriIntensite" class="tg-slider"
+                 min="0" max="5" step="0.05" value="0.5" />
+          <span id="hdriIntensiteValue" class="tg-slider-value">0.50</span>
+        </div>
+        <div class="tg-slider-wrapper">
+          <label class="tg-slider-label" for="hdriRotation" data-i18n="reglages.hdri.rotation">Rotation</label>
+          <input type="range" id="hdriRotation" class="tg-slider"
+                 min="0" max="360" step="1" value="0" />
+          <span id="hdriRotationValue" class="tg-slider-value">0</span>
+        </div>
+        <label class="tg-toggle-label" style="margin-top:6px;">
+          <input type="checkbox" id="hdriFond" class="tg-switch" />
+          <span data-i18n="reglages.hdri.fond">Afficher l'environnement en arrière-plan</span>
+        </label>
+        <div class="tg-slider-wrapper" id="hdriFlouWrap" style="display:none;">
+          <label class="tg-slider-label" for="hdriFlou" data-i18n="reglages.hdri.flou">Flou du fond</label>
+          <input type="range" id="hdriFlou" class="tg-slider" min="0" max="1" step="0.05" value="0.5" />
+          <span id="hdriFlouValue" class="tg-slider-value">0.50</span>
+        </div>
+        <div class="tg-hint" data-i18n="reglages.hdri.aide">Les reflets apparaissent quand la rugosité de l'aspect est abaissée. Ni ombre portée ni creux assombris : ils restent portés par la lumière directionnelle et l'occlusion ambiante.</div>
+      </div>
+    </div>
+    </details>
+    <details class="reglages-groupe" id="grp-affichage" open>
+      <summary data-i18n="reglages.groupe.affichage">Affichage du modèle</summary>
+    <div class="tg-section tools-section" id="ssaa-section">
+      <div class="tg-section-title" data-i18n="reglages.ssaa">Définition de rendu</div>
+      <div class="tg-seg" id="ssaaSeg" role="group">
+        <button type="button" class="tg-seg-btn" data-ssaa="1">
+          <span>1×</span>
+        </button>
+        <button type="button" class="tg-seg-btn is-active" data-ssaa="2">
+          <span>2×</span>
+        </button>
+        <button type="button" class="tg-seg-btn" data-ssaa="4">
+          <span>4×</span>
+        </button>
+      </div>
+      <div class="tg-hint" id="ssaaHint" data-i18n="reglages.ssaa.aide.2">Contours doux limitant la perte de détails.</div>
+    </div>
+    <div class="tg-section tools-section" id="point-size-section">
+      <div class="tg-section-title" data-i18n="reglages.taillePoints">Taille des points</div>
+      <div class="tg-slider-wrapper">
+        <input type="range" id="pointSizeSlider" class="tg-slider"
+               min="0.3" max="8" step="0.05" value="1.5" />
+        <span id="pointSizeValue" class="tg-slider-value">1.5</span>
+      </div>
+      <div class="tg-hint" id="pointSizeHint" data-i18n="reglages.taillePoints.aide">Un disque couvre 1,5 espacement entre points.</div>
+    </div>
+    <div class="tg-section tools-section" id="detail-level-section">
+      <div class="tg-section-title" data-i18n="reglages.finesse">Finesse de détail</div>
+      <div class="tg-slider-wrapper">
+        <input
+          type="range"
+          id="detailLevelSlider"
+          class="tg-slider"
+          min="0"
+          max="2"
+          step="1"
+          value="1"
+        />
+        <div class="detail-level-labels">
+          <span data-i18n="reglages.finesse.rapide">Rapide</span>
+          <span data-i18n="reglages.finesse.equilibre">Équilibré</span>
+          <span data-i18n="reglages.finesse.detaille">Détaillé</span>
+          <span id="detailLevelTranche" data-i18n="reglages.finesse.tranche" hidden>Tranche</span>
+        </div>
+        <div id="detailLevelHint" class="detail-level-hint" data-i18n="reglages.finesse.auto">Réglage automatique selon les déplacements</div>
+      </div>
+    </div>
+    <div class="tg-section tools-section" id="occlusion-section" style="display:none;">
+      <div class="tg-section-title" data-i18n="reglages.occlusion">Parties cachées</div>
+      <label class="tg-toggle-label">
+        <input type="checkbox" id="toggleOcclusion" class="tg-switch" />
+        <span data-i18n="reglages.occlusion.afficher">Ne pas charger ce qui est caché</span>
+      </label>
+      <div class="tg-hint" data-i18n="reglages.occlusion.aide">Le détail de ce qui est masqué par un mur ou un relief n'est pas chargé. Utile surtout en intérieur.</div>
+    </div>
+    </details>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MPL-2.0
+     This Source Code Form is subject to the terms of the Mozilla Public
+     License, v. 2.0. If a copy of the MPL was not distributed with this
+     file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<!--
+  minimal.html , the smallest page that shows a model / la plus petite page
+  qui affiche un modèle. No column, no list, no settings: one element, one call.
+  Change `source` and `georef` to show your own model. See README.md.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minimal example , Free 3D Tiles Viewer</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { margin: 0; }
+
+    /* The viewer fills its element: the element must have a size. */
+    #viewer { position: relative; width: 100%; height: 100vh; overflow: hidden; }
+
+    /* The built-in information panel is not used here. */
+    .tg-info-panel { display: none; }
+  </style>
+</head>
+<body>
+  <div id="viewer"></div>
+
+  <script type="module">
+    import { TegulaViewer } from './js/tegula/TegulaViewer.js';
+    import { creerRendererWebGPU } from './js/tegula/core/RendererWebGPU.js';
+
+    // 1. The WebGPU renderer. `null` lets the viewer use WebGL instead.
+    const renderer = await creerRendererWebGPU('webgpu').catch(() => null);
+
+    // 2. One viewer per element. It serves every model shown in that element.
+    const viewer = new TegulaViewer(document.getElementById('viewer'));
+
+    // 3. The model. `userFeatures: []` shows no built-in panel.
+    const engine = viewer.charger({
+      source: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/BarramundiFish/glTF-Binary/BarramundiFish.glb',
+      georef: 'none',
+    }, { renderer, userFeatures: [] });
+
+    // 4. What happens next.
+    engine.on('modelReady', () => console.log('Model on screen'));
+    engine.on('modelLoadFailed', () => console.error('The model cannot be opened'));
+
+    // For the browser console: `viewer.moteur` is the running engine.
+    window.viewer = viewer;
+  </script>
+</body>
+</html>

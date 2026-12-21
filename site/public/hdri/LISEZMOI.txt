@@ -1,0 +1,18 @@
+HDRI d'environnement de Tegula (equirectangulaires, 1k, format Radiance .hdr)
+
+Source  : Poly Haven, https://polyhaven.com/hdris
+Licence : CC0 (domaine public), usage commercial et redistribution libres,
+          aucune attribution requise.
+
+Fichier                        Role prevu
+monochrome_studio_03_1k.hdr    Studio doux (softbox, faible contraste)
+monochrome_studio_01_1k.hdr    Studio contraste (fort contraste)
+hall_of_mammals_1k.hdr         Salle de musee (eclairage artificiel d'exposition)
+kloofendal_overcast_1k.hdr     Ciel couvert exterieur (lumiere diffuse)
+kloofendal_43d_clear_puresky_1k.hdr  Ciel clair en exterieur (soleil net, ombres franches)
+venice_sunset_1k.hdr           Coucher de soleil (lumiere chaude rasante)
+photo_studio_01_1k.hdr         Studio neutre (fond clair, couleurs fideles)
+photo_studio_loft_hall_1k.hdr  Loft (defaut des GLB PBR conserves : sources nettes, reflets francs)
+
+Chaque fichier : https://polyhaven.com/a/<nom sans _1k>
+Poids total : environ 13 Mo, charges a la demande, un seul a la fois.

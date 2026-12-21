@@ -1,0 +1,276 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+/*
+ * Tegula – Styles pour Inca3D (c) 2025
+ * Licence : Mozilla Public License 2.0 (MPL-2.0), voir le fichier LICENSE.
+ *
+ * Refactorisé 2026-05 :
+ *   - Suppression du doublon box-shadow dans .IncaToolbar (lignes 13 et 20)
+ *   - Suppression du doublon backdrop-filter dans .inca-tool (lignes 83-84 et 95-96)
+ *   - Fusion des deux blocs @media (max-width: 768px) en un seul
+ *   - Suppression de gap déclaré deux fois dans le bloc mobile .IncaToolbar
+ *   - Suppression du bloc @media tablettes .col-lg-5th (déjà dans v3d.core.css)
+ *   - font-weight: bold → font-weight: 300 (charte Futura Book)
+ */
+
+/* ═══════════════════════════════════════════════
+   TOOLBAR — CONTENEUR
+   ═══════════════════════════════════════════════ */
+.IncaToolbar {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: var(--tool-bg);
+    /* Une seule déclaration box-shadow (suppression du doublon ligne 13) */
+    box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(7.5px);
+    border: 1px solid var(--tool-border);
+    border-radius: 8px;
+    align-items: center;
+    flex-direction: column;
+    width: auto;
+    z-index: 100;
+}
+
+/* Disposition horizontale */
+.IncaToolbar.horizontal {
+    flex-direction: row;
+    width: auto;
+}
+
+/* Espacement vertical entre outils */
+.IncaToolbar:not(.horizontal) .inca-tool {
+    margin-bottom: 10px;
+}
+
+.IncaToolbar:not(.horizontal) .inca-tool:last-child {
+    margin-bottom: 0;
+}
+
+/* Espacement horizontal entre outils */
+.IncaToolbar.horizontal .inca-tool {
+    margin-right: 10px;
+}
+
+.IncaToolbar.horizontal .inca-tool:last-child {
+    margin-right: 0;
+}
+
+.IncaToolbar.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════
+   GROUPES (inca.tools.js 2.1.0) — option `group:` d'IncaTool
+   Une bordure légère autour d'une famille de boutons. Un bouton sans
+   `group` n'est pas concerné : la barre reste celle d'avant.
+   ═══════════════════════════════════════════════ */
+.IncaToolbar .inca-tool-group {
+    /* `--tool-group-border` est posée par l'hôte (Tegula : tokens.css). À défaut,
+       la bordure des boutons, éclaircie : elle ENTOURE, elle ne désigne pas. */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid var(--tool-group-border,
+        color-mix(in srgb, var(--tool-border) 55%, transparent));
+    border-radius: 8px;
+}
+
+.IncaToolbar.horizontal .inca-tool-group {
+    flex-direction: row;
+}
+
+/* `display: flex` l'emporterait sur l'attribut `hidden` du navigateur : sans
+   cette règle, un groupe dont tous les boutons sont masqués garderait sa
+   bordure, vide. */
+.IncaToolbar .inca-tool-group[hidden] {
+    display: none;
+}
+
+/* L'espacement entre boutons d'un groupe est porté par le `gap` du groupe :
+   les marges d'espacement de la barre, qui supposent des boutons frères directs,
+   y sont remises à zéro. Placé après elles, à spécificité égale. */
+.IncaToolbar .inca-tool-group > .inca-tool {
+    margin: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   OUTIL — BOUTON DE BASE
+   ═══════════════════════════════════════════════ */
+.inca-tool {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--tool-border);
+    background-color: var(--tool-bg);
+    /* Une seule déclaration backdrop-filter (suppression du doublon lignes 95-96) */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--panel-text);
+    border-radius: 6px;
+    font-size: 12px;
+    /* Charte : font-weight 300 (Futura Book) — suppression de "bold" */
+    font-weight: 300;
+    text-align: center;
+    line-height: 38px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: none;
+}
+
+.inca-tool svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+}
+
+.inca-tool:hover {
+    background: var(--comp-soft);
+    transform: scale(1.05);
+}
+
+.inca-tool.active {
+    background: var(--tool-active-bg);
+    border: 2px solid var(--tool-active-text);
+    color: var(--tool-active-text);
+    transform: scale(1);
+    box-shadow: none;
+}
+
+/* Boutons avec une icône inline */
+.inca-tool[style*="background"] {
+    color: transparent;
+    background-repeat: no-repeat;
+    background-size: 30px 30px !important;
+    background-position: center !important;
+}
+
+.inca-tool::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 1px var(--panel-border);
+    pointer-events: none;
+}
+
+/* Outil désactivé via classe */
+.inca-tool.disabled {
+    filter: grayscale(100%);
+    cursor: not-allowed;
+    box-shadow: none !important;
+}
+
+/* Outil désactivé via attribut */
+.inca-tool:disabled {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.3);
+    cursor: not-allowed;
+    background-color: rgba(129, 177, 174, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: none;
+}
+
+/* Bouton coulissant */
+.toggle-btn {
+    width: 60px;
+    height: 30px;
+    background: var(--surface-3);
+    border-radius: 15px;
+    position: relative;
+    display: block;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.toggle-btn::before {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.3s ease;
+}
+
+#controls-type-switch:checked + .toggle-btn {
+    background: var(--good);
+}
+
+#controls-type-switch:checked + .toggle-btn::before {
+    transform: translateX(30px);
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE — MOBILES (< 768px)
+   Fusion des deux blocs @media (max-width: 768px) en un seul
+   ═══════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .IncaToolbar {
+        display: flex;
+        /* Une seule déclaration gap (suppression du doublon) */
+        gap: 8px;
+        padding: 5px;
+        flex-direction: column;
+        width: 38px;
+        height: auto;
+        top: 5%;
+        left: 10px;
+    }
+
+    .inca-tool {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+/* Les règles .toggle-switch, .toggle-switch-container, .toggle-text,
+   .mode-map et .mode-free ont été SUPPRIMÉES le 2026-08-03. Elles ne
+   servaient qu'à tpl/move.control.htm, gabarit sans aucune référence,
+   retiré le même jour — les styles sont donc devenus orphelins dans la
+   foulée. Le viewer emploie désormais le widget .inca-switch, défini une
+   seule fois dans v3d.core.css.
+   Historique : git show HEAD~1 -- site/css/inca.tools.css */
+
+/* Barre d'outils au doigt (2026-10-23) : la plus compacte qui reste manipulable.
+   34 px de bouton (icone de 24 px) : une barre de 44 px prenait trop de place sur
+   un modele deja petit a l'ecran. La condition est le POINTEUR et jamais la
+   largeur. Place APRES le bloc `max-width: 768px` pour l'emporter a specificite
+   egale. */
+@media (pointer: coarse) {
+    .IncaToolbar:not(.horizontal) {
+        width: 36px;
+        gap: 6px;
+        padding: 4px;
+    }
+    .IncaToolbar .inca-tool {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 0;
+    }
+    .IncaToolbar .inca-tool svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* Une barre à groupes ne peut pas garder la largeur fixe des blocs mobiles :
+   la bordure et le remplissage d'un groupe la feraient déborder. Placé en
+   dernier pour l'emporter à spécificité égale sur les deux blocs ci-dessus. */
+.IncaToolbar:has(> .inca-tool-group) {
+    width: auto;
+}

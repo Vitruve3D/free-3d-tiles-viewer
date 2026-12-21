@@ -1,0 +1,54 @@
+Free 3D Tiles Viewer : mentions des composants tiers
+====================================================
+
+Le code de ce dépôt est distribué sous Mozilla Public License 2.0
+(fichier LICENSE). Ce fichier recense les composants de tiers qu'il emploie
+ou qu'il distribue, et la licence de chacun.
+
+Bibliothèques JavaScript (installées par npm, non copiées dans ce dépôt)
+-----------------------------------------------------------------------
+three 0.186.0, https://github.com/mrdoob/three.js
+  Licence : MIT.
+3d-tiles-renderer 0.5.4, https://github.com/NASA-AMMOS/3DTilesRendererJS
+  Licence : Apache License 2.0. Copyright 2020 California Institute of
+  Technology. "United States Government Sponsorship Acknowledged."
+
+Code dérivé de three, présent dans ce dépôt
+-------------------------------------------
+site/js/tegula/vendor/SkyMesh.js est une copie modifiée de
+three/examples/jsm/objects/SkyMesh.js (three 0.186.0).
+  Licence : MIT, Copyright © 2010-2026 three.js authors.
+
+Fichiers de three copiés à la construction
+------------------------------------------
+Draco (Google), https://github.com/google/draco, décodeurs de
+three/examples/jsm/libs/draco, copiés dans dist/libs/draco.
+Basis Universal (Binomial LLC), https://github.com/BinomialLLC/basis_universal,
+transcodeurs de three/examples/jsm/libs/basis, copiés dans dist/libs/basis.
+  Licence : Apache License 2.0.
+meshoptimizer (Arseny Kapoulkine), https://github.com/zeux/meshoptimizer,
+décodeur three/examples/jsm/libs/meshopt_decoder.module.js (empaqueté).
+  Licence : MIT.
+zstddec et ktx-parse (Don McCurdy), https://github.com/donmccurdy/zstddec et
+https://github.com/donmccurdy/KTX-Parse, empaquetés depuis three.
+  Licence : MIT.
+
+Widgets de la page de démonstration
+-----------------------------------
+Inca tools (site/js/widgets/inca.tools.js) et Inca window
+(site/js/widgets/inca.window.js), avec leurs feuilles de style.
+  Licence : Mozilla Public License 2.0.
+
+Police
+------
+Jost, page de démonstration : site/fonts/jost-latin-wght-normal.woff2 et
+jost-latin-ext-wght-normal.woff2 (paquet npm @fontsource-variable/jost).
+Contours des lettres N, E, S, O de la boussole
+(site/js/tegula/ui/jost_regular.typeface.json), dérivés de la police Jost.
+  Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+  Licence : SIL Open Font License, Version 1.1, https://openfontlicense.org
+
+Environnements lumineux (HDRI)
+------------------------------
+Poly Haven, https://polyhaven.com/hdris, licence CC0 (domaine public).
+Détail et liste des fichiers : site/public/hdri/LISEZMOI.txt

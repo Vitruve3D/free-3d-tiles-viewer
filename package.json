@@ -1,0 +1,21 @@
+{
+  "name": "free-3d-tiles-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Free 3D Tiles viewer: 3D Tiles and PBR GLB display in the browser, with adaptive level-of-detail regulation.",
+  "license": "MPL-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "3d-tiles-renderer": "0.5.4",
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "vite": "5.4.21",
+    "vite-plugin-static-copy": "1.0.6"
+  }
+}
